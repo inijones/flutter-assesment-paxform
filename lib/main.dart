@@ -15,7 +15,10 @@ class MyApp extends StatelessWidget {
       title: 'Flutter Demo',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        useMaterial3: true,
+        primarySwatch: Colors.blue,
+        fontFamily: 'PublicSans',
+        scaffoldBackgroundColor: const Color(0xff0A61B4),
       ),
       home: const SplashScreen(),
     );
