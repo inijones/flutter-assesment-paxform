@@ -11,8 +11,8 @@ class BookingOptionsRow extends StatelessWidget {
         children: const [
           Expanded(
             child: BookingCard(
-              backgroundColor: Color(0xFFEDE7F6), // Light purple
-              icon: Icons.local_hospital, // Replace with your icon
+              backgroundColor: Color(0xFFF9F5FF), // Light purple
+              icon: "assets/icons/book_doc.png", // Replace with your icon
               title: 'Book Doctor Appointment',
               subtitle: 'Find and book your preferred doctor easily',
             ),
@@ -20,8 +20,8 @@ class BookingOptionsRow extends StatelessWidget {
           SizedBox(width: 12),
           Expanded(
             child: BookingCard(
-              backgroundColor: Color(0xFFE8F5E9), // Light green
-              icon: Icons.apartment, // Replace with your icon
+              backgroundColor: Color(0xFFEDFCF2), // Light green
+              icon: "assets/icons/book_hosp.png", // Replace with your icon
               title: 'Book Hospital Appointment',
               subtitle: 'Reserve a slot at nearby hospitals',
             ),
@@ -34,7 +34,7 @@ class BookingOptionsRow extends StatelessWidget {
 
 class BookingCard extends StatelessWidget {
   final Color backgroundColor;
-  final IconData icon;
+  final String icon;
   final String title;
   final String subtitle;
 
@@ -57,13 +57,13 @@ class BookingCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 32, color: Colors.blue),
+          Image.asset(icon, height: 50, width: 50),
           const SizedBox(height: 12),
           Text(
             title,
             style: const TextStyle(
               fontSize: 16,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w700,
               color: Colors.black87,
             ),
           ),
@@ -71,7 +71,7 @@ class BookingCard extends StatelessWidget {
           Text(
             subtitle,
             style: const TextStyle(
-              fontSize: 13,
+              fontSize: 12,
               fontWeight: FontWeight.w400,
               color: Colors.black54,
             ),

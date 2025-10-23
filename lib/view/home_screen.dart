@@ -56,7 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
               color: Colors.white,
               fontWeight: FontWeight.w600,
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 24),
 
             // The white rounded container that changes shape
             AnimatedContainer(
@@ -76,20 +76,27 @@ class _HomeScreenState extends State<HomeScreen> {
             // Footer section
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 24),
+              padding: const EdgeInsets.symmetric(vertical: 40),
               color: const Color(0xff0A61B4),
               child: Column(
-                children: const [
-                  Icon(Icons.local_hospital, color: Colors.white, size: 40),
-                  SizedBox(height: 12),
-                  Text(
-                    "Paxform Health © 2025",
-                    style: TextStyle(color: Colors.white70, fontSize: 14),
+                children: [
+                  Image.asset(
+                    "assets/icons/shield_image.png",
+                    height: 70,
+                    width: 70,
                   ),
-                  SizedBox(height: 8),
-                  Text(
-                    "Empowering better care, every day.",
-                    style: TextStyle(color: Colors.white54, fontSize: 12),
+                  SizedBox(height: 12),
+                  SizedBox(
+                    width: 300,
+                    child: Text(
+                      "Information shared via forms is encrypted and can only be viewed by those you share it with.",
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w400,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 ],
               ),
@@ -127,10 +134,21 @@ class _BottomSheetContent extends StatelessWidget {
           Row(
             children: [
               const Expanded(child: SearchFieldWidget()),
-              const SizedBox(width: 8),
-              IconButton(
-                icon: const Icon(Icons.image, color: Colors.blue),
-                onPressed: () {},
+              const SizedBox(width: 16),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.grey[100],
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: InkWell(
+                  child: Image.asset(
+                    "assets/icons/map.png",
+                    height: 24,
+                    width: 24,
+                  ),
+                  onTap: () {},
+                ),
               ),
             ],
           ),

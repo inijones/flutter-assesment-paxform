@@ -6,14 +6,14 @@ class CategoriesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final categories = [
-      {'name': 'General', 'icon': Icons.local_hospital},
-      {'name': 'Heart', 'icon': Icons.favorite},
-      {'name': 'Dentist', 'icon': Icons.medical_services},
-      {'name': 'Skin', 'icon': Icons.spa},
-      {'name': 'Stomach', 'icon': Icons.lunch_dining},
-      {'name': 'Lung', 'icon': Icons.air},
-      {'name': 'Bone', 'icon': Icons.accessibility_new},
-      {'name': 'E.T.N', 'icon': Icons.hearing},
+      {'name': 'General', 'icon': "assets/icons/general_icon.png"},
+      {'name': 'Heart', 'icon': "assets/icons/heart_health.png"},
+      {'name': 'Dentist', 'icon': "assets/icons/dentist_icon.png"},
+      {'name': 'Skin', 'icon': "assets/icons/skin_icon.png"},
+      {'name': 'Stomach', 'icon': "assets/icons/stomach_icon.png"},
+      {'name': 'Lung', 'icon': "assets/icons/lung_icon.png"},
+      {'name': 'Bone', 'icon': "assets/icons/bone_icon.png"},
+      {'name': 'E.T.N', 'icon': "assets/icons/ear_icon.png"},
     ];
 
     return Padding(
@@ -63,7 +63,7 @@ class CategoriesSection extends StatelessWidget {
             itemBuilder: (context, index) {
               final item = categories[index];
               return CategoryCard(
-                icon: item['icon'] as IconData,
+                icon: item['icon'] as String,
                 title: item['name'] as String?,
               );
             },
@@ -75,7 +75,7 @@ class CategoriesSection extends StatelessWidget {
 }
 
 class CategoryCard extends StatelessWidget {
-  final IconData icon;
+  final String icon;
   final String? title;
 
   const CategoryCard({super.key, required this.icon, required this.title});
@@ -91,7 +91,7 @@ class CategoryCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, size: 26, color: Colors.blue),
+          Image.asset(icon, height: 30, width: 30),
           const SizedBox(height: 6),
           Text(
             title ?? '',

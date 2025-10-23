@@ -23,6 +23,8 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: SvgPicture.asset("assets/")));
+    return Scaffold(
+      body: Center(child: SvgPicture.asset("assets/icons/paxform_img.svg")),
+    );
   }
 }

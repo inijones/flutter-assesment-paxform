@@ -141,13 +141,13 @@ class MedicalCenterCard extends StatelessWidget {
                 right: 8,
                 child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.8),
-                    shape: BoxShape.circle,
+                    color: Colors.black.withOpacity(0.4),
+                    borderRadius: BorderRadius.circular(4),
                   ),
                   padding: const EdgeInsets.all(4),
                   child: Icon(
                     liked ? Icons.favorite : Icons.favorite_border,
-                    color: liked ? Colors.red : Colors.grey,
+                    color: liked ? Colors.red : Colors.white,
                     size: 20,
                   ),
                 ),

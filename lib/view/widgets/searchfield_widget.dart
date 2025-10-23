@@ -12,7 +12,19 @@ class SearchFieldWidget extends StatelessWidget {
         fillColor: Colors.grey[100],
         hintText: 'Search...',
         prefixIcon: const Icon(Icons.search),
-        suffixIcon: IconButton(icon: const Icon(Icons.clear), onPressed: () {}),
+        suffixIcon: SizedBox(
+          height: 10,
+          width: 10,
+          child: GestureDetector(
+            child: Center(
+              child: Image.asset(
+                'assets/icons/textfield_icon.png',
+                height: 20,
+                width: 20,
+              ),
+            ),
+          ),
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,

@@ -16,19 +16,19 @@ class _DoctorScheduleCarouselState extends State<DoctorScheduleCarousel> {
       'name': 'Dr. Jason Smith',
       'date': '12 October 2021',
       'time': '08:00 AM - 10:00 AM',
-      'image': 'https://cdn-icons-png.flaticon.com/512/387/387561.png',
+      'image': 'assets/images/doctor_image.png',
     },
     {
       'name': 'Dr. Emily Johnson',
       'date': '13 October 2021',
       'time': '09:00 AM - 11:00 AM',
-      'image': 'https://cdn-icons-png.flaticon.com/512/921/921071.png',
+      'image': 'assets/images/doctor_image.png',
     },
     {
       'name': 'Dr. Daniel Brown',
       'date': '14 October 2021',
       'time': '10:00 AM - 12:00 PM',
-      'image': 'https://cdn-icons-png.flaticon.com/512/2922/2922510.png',
+      'image': 'assets/images/doctor_image.png',
     },
   ];
 
@@ -41,7 +41,7 @@ class _DoctorScheduleCarouselState extends State<DoctorScheduleCarousel> {
         children: [
           // ✅ Fixed: Give PageView a defined height
           SizedBox(
-            height: 210, // Adjust height as needed
+            height: 180, // Adjust height as needed
             child: PageView.builder(
               controller: _pageController,
               itemCount: doctors.length,
@@ -70,10 +70,10 @@ class _DoctorScheduleCarouselState extends State<DoctorScheduleCarousel> {
                 duration: const Duration(milliseconds: 300),
                 margin: const EdgeInsets.symmetric(horizontal: 4),
                 width: _currentPage == index ? 16 : 8,
-                height: 8,
+                height: 3,
                 decoration: BoxDecoration(
                   color: _currentPage == index
-                      ? Colors.grey
+                      ? Color(0xff0099FF)
                       : Colors.grey.withOpacity(0.4),
                   borderRadius: BorderRadius.circular(4),
                 ),
@@ -131,7 +131,7 @@ class DoctorCard extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 24,
-                    backgroundImage: NetworkImage(imageUrl),
+                    backgroundImage: AssetImage(imageUrl),
                   ),
                   const SizedBox(width: 12),
                   Column(
@@ -141,13 +141,13 @@ class DoctorCard extends StatelessWidget {
                         name,
                         style: const TextStyle(
                           fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 2),
                       const Text(
-                        "Doctor",
-                        style: TextStyle(fontSize: 13, color: Colors.black54),
+                        "Dentist  ABC Medical Center",
+                        style: TextStyle(fontSize: 10, color: Colors.black54),
                       ),
                     ],
                   ),
@@ -208,9 +208,12 @@ class DoctorCard extends StatelessWidget {
                     shape: BoxShape.circle,
                     color: Colors.white,
                   ),
-                  child: IconButton(
-                    icon: const Icon(Icons.send, color: Colors.green, size: 20),
-                    onPressed: () {},
+                  child: Center(
+                    child: SizedBox(
+                      height: 26,
+                      width: 26,
+                      child: Image.asset("assets/icons/send.png"),
+                    ),
                   ),
                 ),
               ],

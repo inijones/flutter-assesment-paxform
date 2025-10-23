@@ -13,7 +13,7 @@ class NearestDoctorSection extends StatelessWidget {
         'rating': 4.8,
         'reviews': 40,
         'liked': false,
-        'image': 'https://cdn-icons-png.flaticon.com/512/387/387561.png',
+        'image': 'assets/images/doctor_image2.png',
         'hospital': 'Horizon Medical Center',
         'distance': '2km Away',
         'time': '10:30am - 05:00pm',
@@ -26,7 +26,7 @@ class NearestDoctorSection extends StatelessWidget {
         'rating': 4.9,
         'reviews': 440,
         'liked': true,
-        'image': 'https://cdn-icons-png.flaticon.com/512/2922/2922510.png',
+        'image': 'assets/images/doctor_image3.png',
         'hospital': 'Horizon Medical Center',
         'distance': '2km Away',
         'time': '10:30am - 05:00pm',
@@ -39,7 +39,7 @@ class NearestDoctorSection extends StatelessWidget {
         'rating': 4.9,
         'reviews': 440,
         'liked': false,
-        'image': 'https://cdn-icons-png.flaticon.com/512/921/921071.png',
+        'image': 'assets/images/doctor_image3.png',
         'hospital': 'Horizon Medical Center',
         'distance': '2km Away',
         'time': '10:30am - 05:00pm',
@@ -118,7 +118,7 @@ class DoctorCard extends StatelessWidget {
               // Doctor Image
               CircleAvatar(
                 radius: 28,
-                backgroundImage: NetworkImage(doctor['image']),
+                backgroundImage: AssetImage(doctor['image']),
               ),
               const SizedBox(width: 12),
 
@@ -145,17 +145,20 @@ class DoctorCard extends StatelessWidget {
                     const SizedBox(height: 6),
                     Row(
                       children: [
-                        const Icon(Icons.star,
-                            size: 16, color: Colors.amber),
-                        const SizedBox(width: 4),
                         Text(
                           '${doctor['rating']}',
                           style: const TextStyle(
-                              fontSize: 13, fontWeight: FontWeight.w600),
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                         const SizedBox(width: 4),
+
+                        const Icon(Icons.star, size: 16, color: Colors.amber),
+
+                        const SizedBox(width: 4),
                         Text(
-                          '(${doctor['reviews']} Reviews)',
+                          '${doctor['reviews']} Reviews',
                           style: const TextStyle(
                             fontSize: 12,
                             color: Colors.black54,
@@ -180,38 +183,35 @@ class DoctorCard extends StatelessWidget {
           // Schedule Row
           Row(
             children: [
-              const Icon(Icons.calendar_today,
-                  size: 16, color: Colors.blue),
+              const Icon(Icons.calendar_today, size: 16, color: Colors.blue),
               const SizedBox(width: 6),
-              Text(
-                doctor['schedule'],
-                style: const TextStyle(fontSize: 13),
-              ),
+              Text(doctor['schedule'], style: const TextStyle(fontSize: 13)),
               const SizedBox(width: 16),
               const Icon(Icons.access_time, size: 16, color: Colors.blue),
               const SizedBox(width: 6),
-              Text(
-                doctor['time'],
-                style: const TextStyle(fontSize: 13),
-              ),
+              Text(doctor['time'], style: const TextStyle(fontSize: 13)),
             ],
           ),
 
-          const SizedBox(height: 12),
-          const Divider(height: 1, color: Colors.grey),
+          const SizedBox(height: 16),
+          Divider(height: 1, color: Colors.grey[200]),
 
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
 
           // Hospital Info Row
           Row(
             children: [
-              const Icon(Icons.location_on_outlined,
-                  size: 20, color: Colors.blue),
+              const Icon(
+                Icons.location_on_outlined,
+                size: 20,
+                color: Colors.green,
+              ),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
                   doctor['hospital'],
                   style: const TextStyle(
+                    color: Colors.green,
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                   ),
@@ -219,10 +219,7 @@ class DoctorCard extends StatelessWidget {
               ),
               Text(
                 doctor['distance'],
-                style: const TextStyle(
-                  fontSize: 13,
-                  color: Colors.black54,
-                ),
+                style: const TextStyle(fontSize: 13, color: Colors.black),
               ),
             ],
           ),
